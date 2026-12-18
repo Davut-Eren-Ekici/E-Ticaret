@@ -451,3 +451,4 @@ C:\Users\ekici\OneDrive\Desktop\HTML Projeler\E-Ticaret\bin\Debug\net11.0\zh-Han
 C:\Users\ekici\OneDrive\Desktop\HTML Projeler\E-Ticaret\bin\Debug\net11.0\zh-Hant\Microsoft.CodeAnalysis.CSharp.resources.dll
 C:\Users\ekici\OneDrive\Desktop\HTML Projeler\E-Ticaret\obj\Debug\net11.0\E-Ticaret.csproj.AssemblyReference.cache
 C:\Users\ekici\OneDrive\Desktop\HTML Projeler\E-Ticaret\obj\Debug\net11.0\E-Ticaret.MvcApplicationPartsAssemblyInfo.cs
+C:\Users\ekici\OneDrive\Desktop\HTML Projeler\E-Ticaret\obj\Debug\net11.0\E-Ticaret.sourcelink.json
