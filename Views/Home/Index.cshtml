@@ -1,8 +1,121 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Ana Sayfa";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<!-- Hero Alanı (Görseldeki gibi solda görsel, sağda başlık ve butonlar) -->
+<section class="container py-4">
+    <div class="hero-split p-4 p-lg-5 bg-light rounded-3 border">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-6 text-center">
+                <img src="~/images/hero-3d-printer.jpg" alt="Atölye 3D Yazıcı"
+                     class="img-fluid rounded-2 hero-product-img"
+                     onerror="this.src='https://placehold.co/640x460/e9ecef/495057?text=3D+Yazici+Gorseli';" />
+            </div>
+            <div class="col-lg-6">
+                <h1 class="display-6 fw-bold text-dark mb-3">
+                    Atölye Ekipmanları ve Prototipleme Donanımları
+                </h1>
+                <p class="text-secondary fs-6 mb-4">
+                    Projeleriniz için profesyonel çözümler. Üye olmadan gezinin, sepete ekleme için giriş yapın.
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="#urunler" class="btn btn-dark px-4 py-2">Ürünleri İncele</a>
+                    <a href="#hakkimizda" class="btn btn-outline-secondary bg-white px-4 py-2">Hakkımızda</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 4'lü Ürün Listesi -->
+<section id="urunler" class="container py-4">
+    <div class="row g-3">
+        <!-- Ürün 1 -->
+        <div class="col-6 col-lg-3">
+            <div class="vc-product-card h-100 d-flex flex-column p-3">
+                <a asp-controller="Product" asp-action="Detail" asp-route-id="1" class="vc-thumb mb-3">
+                    <img src="~/images/product-printer.jpg" alt="VoltCraft Prusa i3 3D Yazıcı"
+                         onerror="this.src='https://placehold.co/400x360/f8f9fa/6c757d?text=3D+Yazici';" />
+                </a>
+                <div class="small text-muted mb-1">VoltCraft</div>
+                <a asp-controller="Product" asp-action="Detail" asp-route-id="1"
+                   class="text-decoration-none text-dark fw-semibold mb-1">
+                    VoltCraft Prusa i3 3D Yazıcı
+                </a>
+                <div class="vc-spec mb-2">SKU: PRT-I3-300 • Otomatik Kalibrasyon</div>
+                <div class="mt-auto pt-2 d-flex justify-content-between align-items-center gap-2">
+                    <span class="fw-bold text-dark">12.490,00 TL</span>
+                    <button type="button" class="btn btn-sm btn-outline-dark px-2" data-requires-auth="true">
+                        Sepete Ekle
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ürün 2 -->
+        <div class="col-6 col-lg-3">
+            <div class="vc-product-card h-100 d-flex flex-column p-3">
+                <a asp-controller="Product" asp-action="Detail" asp-route-id="2" class="vc-thumb mb-3">
+                    <img src="~/images/product-esp32.jpg" alt="ESP32-S3 Dev Board"
+                         onerror="this.src='https://placehold.co/400x360/f8f9fa/6c757d?text=ESP32-S3';" />
+                </a>
+                <div class="small text-muted mb-1">Geliştirme Kartları</div>
+                <a asp-controller="Product" asp-action="Detail" asp-route-id="2"
+                   class="text-decoration-none text-dark fw-semibold mb-1">
+                    ESP32-S3 Dev Board
+                </a>
+                <div class="vc-spec mb-2">SKU: MCU-ESP32S3 • Wi-Fi / BLE 5.0</div>
+                <div class="mt-auto pt-2 d-flex justify-content-between align-items-center gap-2">
+                    <span class="fw-bold text-dark">349,90 TL</span>
+                    <button type="button" class="btn btn-sm btn-outline-dark px-2" data-requires-auth="true">
+                        Sepete Ekle
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ürün 3 -->
+        <div class="col-6 col-lg-3">
+            <div class="vc-product-card h-100 d-flex flex-column p-3">
+                <a asp-controller="Product" asp-action="Detail" asp-route-id="3" class="vc-thumb mb-3">
+                    <img src="~/images/product-screwdriver.jpg" alt="64 Parça Hassas Tornavida Seti"
+                         onerror="this.src='https://placehold.co/400x360/f8f9fa/6c757d?text=Tornavida+Seti';" />
+                </a>
+                <div class="small text-muted mb-1">Hassas El Aletleri</div>
+                <a asp-controller="Product" asp-action="Detail" asp-route-id="3"
+                   class="text-decoration-none text-dark fw-semibold mb-1">
+                    64 Parça Hassas Tornavida Seti
+                </a>
+                <div class="vc-spec mb-2">SKU: TLS-PREC-64 • S2 Çelik Uçlar</div>
+                <div class="mt-auto pt-2 d-flex justify-content-between align-items-center gap-2">
+                    <span class="fw-bold text-dark">899,00 TL</span>
+                    <button type="button" class="btn btn-sm btn-outline-dark px-2" data-requires-auth="true">
+                        Sepete Ekle
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ürün 4 -->
+        <div class="col-6 col-lg-3">
+            <div class="vc-product-card h-100 d-flex flex-column p-3">
+                <a asp-controller="Product" asp-action="Detail" asp-route-id="4" class="vc-thumb mb-3">
+                    <img src="~/images/product-screwdriver-2.jpg" alt="24 Parça Hassas Bakım Seti"
+                         onerror="this.src='https://placehold.co/400x360/f8f9fa/6c757d?text=Bakim+Seti';" />
+                </a>
+                <div class="small text-muted mb-1">Hassas El Aletleri</div>
+                <a asp-controller="Product" asp-action="Detail" asp-route-id="4"
+                   class="text-decoration-none text-dark fw-semibold mb-1">
+                    24 Parça Hassas Bakım Seti
+                </a>
+                <div class="vc-spec mb-2">SKU: TLS-PREC-24 • Manyetik Gövde</div>
+                <div class="mt-auto pt-2 d-flex justify-content-between align-items-center gap-2">
+                    <span class="fw-bold text-dark">549,00 TL</span>
+                    <button type="button" class="btn btn-sm btn-outline-dark px-2" data-requires-auth="true">
+                        Sepete Ekle
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,69 +1,67 @@
-<header class="border-bottom bg-white sticky-top">
-    <!-- Üst Bilgi Bandı -->
+<header class="bg-white border-bottom sticky-top">
+    <!-- En Üst İnce Bilgi Bandı -->
     <div class="bg-light border-bottom py-1 small text-secondary">
         <div class="container d-flex justify-content-between align-items-center">
-            <span><i class="bi bi-truck me-1"></i> 1.500 TL üzeri siparişlerde aynı gün kargo</span>
+            <span>1.500 TL Üzeri Siparişlerde Ücretsiz Kargo</span>
             <div class="d-none d-md-flex gap-3">
-                <span><i class="bi bi-cpu me-1"></i> Orijinal Geliştirme Kartları ve Ekipman</span>
-                <span><i class="bi bi-shield-check me-1"></i> Faturalı ve Garantili Ürünler</span>
+                <a href="#hakkimizda" class="text-secondary text-decoration-none">Hakkımızda</a>
+                <a href="#iletisim" class="text-secondary text-decoration-none">İletişim</a>
             </div>
         </div>
     </div>
 
-    <!-- Ana Üst Kısım -->
+    <!-- Logo, Arama, Giriş ve Sepet -->
     <div class="container py-3">
         <div class="row align-items-center g-3">
-            <!-- Marka Logosu -->
             <div class="col-6 col-md-3">
                 <a class="navbar-brand fw-bold fs-4 text-dark text-decoration-none d-inline-flex align-items-center gap-2"
                    asp-controller="Home" asp-action="Index">
-                    <span class="brand-mark">VC</span>
+                    <span class="vc-logo-mark">VC</span>
                     <span>VoltCraft</span>
                 </a>
             </div>
 
-            <!-- Arama Çubuğu -->
             <div class="col-12 col-md-6 order-3 order-md-2">
                 <form class="input-group" method="get" action="#">
-                    <input type="text" class="form-control border-secondary-subtle"
-                           placeholder="3D yazıcı, ESP32, tornavida veya stok kodu ara..." />
+                    <input type="text" class="form-control bg-white border-secondary-subtle rounded-start"
+                           placeholder="3D Yazıcı, ESP32, Tornavida ara..." />
                     <button class="btn btn-dark px-3" type="submit" aria-label="Ara">
                         <i class="bi bi-search"></i>
                     </button>
                 </form>
             </div>
 
-            <!-- Üyelik ve Sepet -->
             <div class="col-6 col-md-3 order-2 order-md-3 text-end">
-                <div class="d-inline-flex align-items-center gap-2">
-                    <a href="#uyelik" class="btn btn-outline-secondary btn-sm px-3 py-2">
-                        <i class="bi bi-person me-1"></i> Giriş Yap
+                <div class="d-inline-flex align-items-center gap-3">
+                    <a href="/Account/Login" class="text-dark text-decoration-none small fw-medium">
+                        <i class="bi bi-person me-1"></i> Giriş Yap / Üye Ol
                     </a>
-                    <a href="#sepet" class="btn btn-dark btn-sm px-3 py-2 position-relative">
-                        <i class="bi bi-cart3 me-1"></i> Sepet
-                        <span class="badge text-bg-light text-dark ms-1">0</span>
+                    <a href="/Cart" class="text-dark text-decoration-none position-relative">
+                        <i class="bi bi-cart3 fs-5"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-dark"
+                              style="font-size: 0.65rem;">
+                            0
+                        </span>
                     </a>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Kategori Gezinme Çubuğu -->
+    <!-- Alt Kategori Menüsü -->
     <nav class="border-top bg-white">
         <div class="container">
-            <ul class="nav py-2 gap-1 gap-md-3 overflow-auto flex-nowrap">
-                <li class="nav-item"><a class="nav-link text-dark fw-medium px-2" href="#kategoriler">3D Yazıcılar</a>
+            <ul class="nav py-2 gap-1 gap-md-3 overflow-auto flex-nowrap small fw-medium">
+                <li class="nav-item"><a class="nav-link text-dark px-2" href="#urunler">3D Yazıcılar</a></li>
+                <li class="nav-item"><a class="nav-link text-dark px-2" href="#urunler">ESP32 Kartları</a></li>
+                <li class="nav-item"><a class="nav-link text-dark px-2" href="#urunler">Sensörler &amp; Modüller</a>
                 </li>
-                <li class="nav-item"><a class="nav-link text-dark fw-medium px-2"
-                                            href="#kategoriler">Mikrodenetleyiciler</a></li>
-                    <li class="nav-item"><a class="nav-link text-dark fw-medium px-2" href="#kategoriler">Sensör ve
-                        Modüller</a></li>
-                        <li class="nav-item"><a class="nav-link text-dark fw-medium px-2" href="#kategoriler">Hassas El
-                            Aletleri</a></li>
-                            <li class="nav-item"><a class="nav-link text-dark fw-medium px-2" href="#kategoriler">Filament ve Yedek
-                                Parça</a></li>
-                                <li class="nav-item"><a class="nav-link text-secondary px-2" href="#one-cikanlar">Çok Satanlar</a></li>
-                            </ul>
-                        </div>
-                    </nav>
-                </header>
+                <li class="nav-item"><a class="nav-link text-dark px-2" href="#urunler">Hassas El Aletleri</a></li>
+                <li class="nav-item"><a class="nav-link text-dark px-2" href="#urunler">Filament &amp; Yedek Parça</a>
+                </li>
+                <li class="nav-item"><a class="nav-link text-dark px-2" href="#urunler">Geliştirme Kartları</a></li>
+                <li class="nav-item"><a class="nav-link text-dark px-2" href="#urunler">Prototipleme</a></li>
+            </ul>
+        </div>
+    </nav>
+</header>
