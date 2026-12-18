@@ -1,0 +1,57 @@
+﻿@{
+    ViewData["Title"] = "Giriş Yap";
+}
+
+<section class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-12 col-sm-10 col-md-7 col-lg-5">
+            <div class="bg-white border rounded-3 p-4 p-md-5 shadow-sm">
+                <div class="text-center mb-4">
+                    <span class="vc-logo-mark mb-2">VC</span>
+                    <h1 class="h4 fw-bold text-dark mb-1">VoltCraft Hesabına Giriş</h1>
+                    <p class="small text-secondary mb-0">
+                        Sepete ürün eklemek ve siparişlerinizi takip etmek için giriş yapın.
+                    </p>
+                </div>
+
+                <form method="post" action="#" onsubmit="return false;">
+                    <div class="mb-3">
+                        <label for="loginEmail" class="form-label small fw-medium text-dark">E-posta Adresi</label>
+                        <input type="email" class="form-control" id="loginEmail" placeholder="ornek@eposta.com"
+                               required />
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <label for="loginPassword" class="form-label small fw-medium text-dark">Şifre</label>
+                            <a href="#" class="small text-secondary text-decoration-none">Şifremi unuttum</a>
+                        </div>
+                        <input type="password" class="form-control" id="loginPassword" placeholder="••••••••"
+                               required />
+                    </div>
+
+                    <div class="form-check mb-4">
+                        <input class="form-check-input" type="checkbox" id="rememberMe" />
+                        <label class="form-check-label small text-secondary" for="rememberMe">
+                            Beni hatırla
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-dark w-100 py-2 fw-medium">
+                        Giriş Yap
+                    </button>
+                </form>
+
+                <hr class="my-4 text-secondary-subtle" />
+
+                <div class="text-center small text-secondary">
+                    Henüz hesabınız yok mu?
+                    <a asp-controller="Account" asp-action="Register"
+                       class="text-dark fw-semibold text-decoration-none ms-1">
+                        Üye Ol
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,74 @@
+﻿@{
+    ViewData["Title"] = "Üye Ol";
+}
+
+<section class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-12 col-sm-10 col-md-8 col-lg-6">
+            <div class="bg-white border rounded-3 p-4 p-md-5 shadow-sm">
+                <div class="text-center mb-4">
+                    <span class="vc-logo-mark mb-2">VC</span>
+                    <h1 class="h4 fw-bold text-dark mb-1">Yeni Hesap Oluştur</h1>
+                    <p class="small text-secondary mb-0">
+                        Kayıt olduktan sonra sepetinizi yönetebilir ve hızlı sipariş verebilirsiniz.
+                    </p>
+                </div>
+
+                <form method="post" action="#" onsubmit="return false;">
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label for="fullName" class="form-label small fw-medium text-dark">Ad Soyad</label>
+                            <input type="text" class="form-control" id="fullName" placeholder="Adınız Soyadınız"
+                                   required />
+                        </div>
+
+                        <div class="col-12">
+                            <label for="registerEmail" class="form-label small fw-medium text-dark">E-posta
+                                Adresi</label>
+                                <input type="email" class="form-control" id="registerEmail" placeholder="ornek@eposta.com"
+                                       required />
+                            </div>
+
+                            <div class="col-12 col-md-6">
+                                <label for="registerPassword" class="form-label small fw-medium text-dark">Şifre</label>
+                                <input type="password" class="form-control" id="registerPassword"
+                                       placeholder="En az 6 karakter" required />
+                            </div>
+
+                            <div class="col-12 col-md-6">
+                                <label for="confirmPassword" class="form-label small fw-medium text-dark">Şifre
+                                    Tekrar</label>
+                                    <input type="password" class="form-control" id="confirmPassword"
+                                           placeholder="Şifrenizi tekrar girin" required />
+                                </div>
+
+                                <div class="col-12">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="acceptTerms" required />
+                                        <label class="form-check-label small text-secondary" for="acceptTerms">
+                                            Üyelik koşullarını ve aydınlatma metnini okudum, kabul ediyorum.
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 pt-2">
+                                    <button type="submit" class="btn btn-dark w-100 py-2 fw-medium">
+                                        Kaydı Tamamla
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+
+                        <hr class="my-4 text-secondary-subtle" />
+
+                        <div class="text-center small text-secondary">
+                            Zaten hesabınız var mı?
+                            <a asp-controller="Account" asp-action="Login"
+                               class="text-dark fw-semibold text-decoration-none ms-1">
+                                Giriş Yap
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>

@@ -1,0 +1,43 @@
+@{
+    ViewData["Title"] = "Ana Sayfa Slider";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <span class="text-secondary small">Ana sayfa banner ve öne çıkan görseller (örnek görünüm)</span>
+    <a href="/Admin/Slider/Create" class="btn btn-dark btn-sm px-3">
+        <i class="bi bi-plus-lg me-1"></i> Yeni Slider Ekle
+    </a>
+</div>
+
+<div class="bg-white border rounded-3 overflow-hidden">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light small">
+                <tr>
+                    <th style="width: 120px;">Görsel</th>
+                    <th>Başlık</th>
+                    <th>Sıra</th>
+                    <th>Durum</th>
+                    <th class="text-end">İşlemler</th>
+                </tr>
+            </thead>
+            <tbody class="small">
+                <tr>
+                    <td>
+                        <img src="https://placehold.co/160x90/f8f9fa/6c757d?text=Banner+1" alt="Banner 1"
+                             class="rounded border" width="100" height="56" style="object-fit: cover;" />
+                    </td>
+                    <td class="fw-semibold text-dark">Atölye Ekipmanları ve Prototipleme Donanımları</td>
+                    <td>1</td>
+                    <td><span class="badge text-bg-success-subtle text-success-emphasis border">Yayında</span></td>
+                    <td class="text-end">
+                        <button type="button" class="btn btn-sm btn-outline-secondary"><i
+                            class="bi bi-pencil"></i></button>
+                            <button type="button" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>

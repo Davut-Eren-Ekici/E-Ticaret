@@ -1,0 +1,40 @@
+@{
+    ViewData["Title"] = "Kuponlar";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <span class="text-secondary small">İndirim kuponları ve kampanya kodları (örnek görünüm)</span>
+    <a href="/Admin/Coupon/Create" class="btn btn-dark btn-sm px-3">
+        <i class="bi bi-plus-lg me-1"></i> Yeni Kupon
+    </a>
+</div>
+
+<div class="bg-white border rounded-3 overflow-hidden">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light small">
+                <tr>
+                    <th>Kupon Kodu</th>
+                    <th>İndirim</th>
+                    <th>Min. Sepet</th>
+                    <th>Durum</th>
+                    <th class="text-end">İşlemler</th>
+                </tr>
+            </thead>
+            <tbody class="small">
+                <tr>
+                    <td class="fw-semibold text-dark">MAKER10</td>
+                    <td>%10</td>
+                    <td>1.000,00 TL</td>
+                    <td><span class="badge text-bg-success-subtle text-success-emphasis border">Aktif</span></td>
+                    <td class="text-end">
+                        <button type="button" class="btn btn-sm btn-outline-secondary"><i
+                            class="bi bi-pencil"></i></button>
+                            <button type="button" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>

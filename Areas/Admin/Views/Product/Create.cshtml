@@ -1,0 +1,96 @@
+@{
+    ViewData["Title"] = "Yeni Ürün Ekle";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="bg-white border rounded-3 p-4">
+    <form method="post" enctype="multipart/form-data" action="#">
+        <div class="row g-4">
+            <!-- Sol: Temel Ürün Bilgileri -->
+            <div class="col-lg-8">
+                <div class="row g-3">
+                    <div class="col-md-8">
+                        <label class="form-label small fw-medium">Ürün Adı</label>
+                        <input type="text" class="form-control" name="Name" placeholder="Örn: ESP32-S3 Dev Board"
+                               required />
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label small fw-medium">Stok Kodu (SKU)</label>
+                        <input type="text" class="form-control" name="Sku" placeholder="Örn: MCU-ESP32S3" required />
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label small fw-medium">Kategori</label>
+                        <select class="form-select" name="CategoryId">
+                            <option value="1">3D Yazıcılar</option>
+                            <option value="2">ESP32 Kartları</option>
+                            <option value="3">Sensörler &amp; Modüller</option>
+                            <option value="4">Hassas El Aletleri</option>
+                            <option value="5">Filament &amp; Yedek Parça</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label small fw-medium">Fiyat (TL)</label>
+                        <input type="number" step="0.01" class="form-control" name="Price" placeholder="0.00"
+                               required />
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label small fw-medium">Stok Adedi</label>
+                        <input type="number" class="form-control" name="StockQuantity" value="10" required />
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label small fw-medium">Kısa Açıklama / Öne Çıkan Teknik Bilgi</label>
+                        <input type="text" class="form-control" name="ShortDescription"
+                               placeholder="Örn: Wi-Fi / BLE 5.0, 16MB Flash, Çift USB-C" />
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label small fw-medium">Detaylı Açıklama ve Teknik Özellikler</label>
+                        <textarea class="form-control" name="FullDescription" rows="5"
+                                  placeholder="Ürünün tüm teknik detaylarını buraya girebilirsiniz..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sağ: Fotoğraf Yükleme ve Önizleme -->
+            <div class="col-lg-4">
+                <div class="border rounded-3 p-3 bg-light">
+                    <label class="form-label small fw-bold d-block mb-2">Ürün Görselleri</label>
+                    <div id="imagePreviewBox"
+                         class="bg-white border rounded-2 d-flex align-items-center justify-content-center mb-3"
+                         style="height: 220px; overflow: hidden;">
+                        <span class="small text-secondary"><i
+                            class="bi bi-image fs-2 d-block text-center mb-1"></i>Görsel Önizleme</span>
+                        </div>
+                        <input type="file" class="form-control form-control-sm mb-2" id="imageInput" name="Images"
+                               accept="image/*" multiple />
+                        <div class="form-text small">JPG, PNG veya WebP yükleyebilirsiniz. Birden fazla fotoğraf
+                            seçilebilir.</div>
+                        </div>
+
+                        <div class="d-grid gap-2 mt-3">
+                            <button type="submit" class="btn btn-dark py-2 fw-medium">
+                                <i class="bi bi-check-lg me-1"></i> Ürünü Kaydet
+                            </button>
+                            <a href="/Admin/Product" class="btn btn-outline-secondary py-2">İptal</a>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        @section Scripts {
+            <script>
+                document.getElementById("imageInput")?.addEventListener("change", function (e) {
+                    const file = e.target.files[0];
+                    if (!file) return;
+                    const reader = new FileReader();
+                    reader.onload = function (ev) {
+                        document.getElementById("imagePreviewBox").innerHTML =
+                            `<img src="${ev.target.result}" style="width:100%; height:100%; object-fit:cover;" alt="Önizleme" />`;
+                    };
+                    reader.readAsDataURL(file);
+                });
+            </script>
+        }
