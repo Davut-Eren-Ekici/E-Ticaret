@@ -1,0 +1,82 @@
+@{
+    ViewData["Title"] = "Yeni Slider Ekle";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="bg-white border rounded-3 p-4">
+    <form method="post" enctype="multipart/form-data" action="#">
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="row g-3">
+                    <div class="col-12">
+                        <label class="form-label small fw-medium">Başlık</label>
+                        <input type="text" class="form-control" name="Title"
+                               placeholder="Örn: Atölye Ekipmanları ve Prototipleme Donanımları" required />
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label small fw-medium">Alt Açıklama</label>
+                        <input type="text" class="form-control" name="Subtitle"
+                               placeholder="Örn: 3D yazıcılar, geliştirme kartları ve hassas el aletleri" />
+                    </div>
+
+                    <div class="col-md-8">
+                        <label class="form-label small fw-medium">Hedef Bağlantı (URL)</label>
+                        <input type="text" class="form-control" name="TargetUrl"
+                               placeholder="Örn: /Product veya /Category/3d-yazicilar" />
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label small fw-medium">Sıra</label>
+                        <input type="number" class="form-control" name="SortOrder" value="1" min="1" required />
+                    </div>
+
+                    <div class="col-12">
+                        <div class="form-check form-switch mt-1">
+                            <input class="form-check-input" type="checkbox" role="switch" id="sliderActive"
+                                   name="IsActive" value="true" checked />
+                            <label class="form-check-label small" for="sliderActive">Ana sayfada yayında göster</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="border rounded-3 p-3 bg-light">
+                    <label class="form-label small fw-bold d-block mb-2">Banner Görseli</label>
+                    <div id="sliderPreviewBox"
+                         class="bg-white border rounded-2 d-flex align-items-center justify-content-center mb-3"
+                         style="height: 180px; overflow: hidden;">
+                        <span class="small text-secondary"><i
+                            class="bi bi-image fs-2 d-block text-center mb-1"></i>Görsel Önizleme</span>
+                        </div>
+                        <input type="file" class="form-control form-control-sm mb-2" id="sliderImageInput" name="ImageFile"
+                               accept="image/*" required />
+                        <div class="form-text small">Yatay (landscape) JPG, PNG veya WebP görsel önerilir.</div>
+                    </div>
+
+                    <div class="d-grid gap-2 mt-3">
+                        <button type="submit" class="btn btn-dark py-2 fw-medium">
+                            <i class="bi bi-check-lg me-1"></i> Slider'ı Kaydet
+                        </button>
+                        <a href="/Admin/Slider" class="btn btn-outline-secondary py-2">Listeye Dön</a>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    @section Scripts {
+        <script>
+            document.getElementById("sliderImageInput")?.addEventListener("change", function (e) {
+                const file = e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = function (ev) {
+                    document.getElementById("sliderPreviewBox").innerHTML =
+                        `<img src="${ev.target.result}" style="width:100%; height:100%; object-fit:cover;" alt="Slider Önizleme" />`;
+                };
+                reader.readAsDataURL(file);
+            });
+        </script>
+    }

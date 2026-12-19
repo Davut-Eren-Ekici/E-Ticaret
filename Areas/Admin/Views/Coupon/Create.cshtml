@@ -1,0 +1,47 @@
+@{
+    ViewData["Title"] = "Yeni Kupon Ekle";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="bg-white border rounded-3 p-4">
+    <form method="post" action="#">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label small fw-medium">Kupon Kodu</label>
+                <input type="text" class="form-control text-uppercase" name="Code" placeholder="Örn: ATOLYE15"
+                       required />
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label small fw-medium">İndirim Oranı (%)</label>
+                <input type="number" class="form-control" name="DiscountPercent" min="1" max="100" placeholder="Örn: 15"
+                       required />
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label small fw-medium">Minimum Sepet Tutarı (TL)</label>
+                <input type="number" step="0.01" class="form-control" name="MinimumCartAmount" value="0" min="0" />
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label small fw-medium">Son Kullanma Tarihi</label>
+                <input type="date" class="form-control" name="ExpiresAt" />
+            </div>
+
+            <div class="col-12">
+                <div class="form-check form-switch mt-2">
+                    <input class="form-check-input" type="checkbox" role="switch" id="couponActive" name="IsActive"
+                           value="true" checked />
+                    <label class="form-check-label small" for="couponActive">Kupon aktif olarak kullanılabilir</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2 mt-4 pt-3 border-top">
+            <button type="submit" class="btn btn-dark btn-sm px-4 py-2">
+                <i class="bi bi-check-lg me-1"></i> Kuponu Kaydet
+            </button>
+            <a href="/Admin/Coupon" class="btn btn-outline-secondary btn-sm px-3 py-2">Listeye Dön</a>
+        </div>
+    </form>
+</div>
