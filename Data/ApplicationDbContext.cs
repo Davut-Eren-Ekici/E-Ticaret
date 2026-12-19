@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using E_Ticaret.Models;
 
 namespace E_Ticaret.Data
 {
@@ -9,12 +10,11 @@ namespace E_Ticaret.Data
         {
         }
 
-        // Model sınıflarını oluşturduğumuzda DbSet satırları buraya eklenecek:
-        // public DbSet<Category> Categories { get; set; }
-        // public DbSet<Product> Products { get; set; }
-        // public DbSet<Slider> Sliders { get; set; }
-        // public DbSet<Coupon> Coupons { get; set; }
-        // public DbSet<Order> Orders { get; set; }
-        // public DbSet<OrderItem> OrderItems { get; set; }
+        public DbSet<Category> Categories { get; set; }
+        public DbSet<Product> Products { get; set; }
+        public DbSet<Slider> Sliders { get; set; }
+        public DbSet<Coupon> Coupons { get; set; }
+        public DbSet<Order> Orders { get; set; }
+        public DbSet<OrderItem> OrderItems { get; set; }
     }
 }
