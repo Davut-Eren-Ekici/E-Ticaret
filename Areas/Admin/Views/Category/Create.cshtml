@@ -1,32 +1,35 @@
+@model E_Ticaret.Models.Category
 @{
     ViewData["Title"] = "Yeni Kategori Ekle";
     Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
 }
 
 <div class="bg-white border rounded-3 p-4">
-    <form method="post" action="#">
+    <form asp-area="Admin" asp-controller="Category" asp-action="Create" method="post">
+        @Html.AntiForgeryToken()
+
         <div class="row g-3">
             <div class="col-md-6">
-                <label class="form-label small fw-medium">Kategori Adı</label>
-                <input type="text" class="form-control" name="Name" placeholder="Örn: Sensörler & Modüller" required />
+                <label asp-for="Name" class="form-label small fw-medium">Kategori Adı</label>
+                <input asp-for="Name" class="form-control" placeholder="Örn: Sensörler & Modüller" required />
+                <span asp-validation-for="Name" class="text-danger small"></span>
             </div>
 
             <div class="col-md-6">
-                <label class="form-label small fw-medium">Kısa Ad / Slug</label>
-                <input type="text" class="form-control" name="Slug" placeholder="Örn: sensorler-moduller" />
+                <label asp-for="Slug" class="form-label small fw-medium">Kısa Ad / Slug</label>
+                <input asp-for="Slug" class="form-control" placeholder="Boş bırakılırsa otomatik üretilir" />
             </div>
 
             <div class="col-12">
-                <label class="form-label small fw-medium">Açıklama</label>
-                <textarea class="form-control" name="Description" rows="3"
+                <label asp-for="Description" class="form-label small fw-medium">Açıklama</label>
+                <textarea asp-for="Description" class="form-control" rows="3"
                           placeholder="Kategori hakkında kısa bilgi..."></textarea>
             </div>
 
             <div class="col-md-6">
                 <div class="form-check form-switch mt-2">
-                    <input class="form-check-input" type="checkbox" role="switch" id="categoryActive" name="IsActive"
-                           value="true" checked />
-                    <label class="form-check-label small" for="categoryActive">Kategori aktif olarak yayında</label>
+                    <input asp-for="IsActive" class="form-check-input" role="switch" />
+                    <label asp-for="IsActive" class="form-check-label small">Kategori aktif olarak yayında</label>
                 </div>
             </div>
         </div>
@@ -35,7 +38,10 @@
             <button type="submit" class="btn btn-dark btn-sm px-4 py-2">
                 <i class="bi bi-check-lg me-1"></i> Kategoriyi Kaydet
             </button>
-            <a href="/Admin/Category" class="btn btn-outline-secondary btn-sm px-3 py-2">Listeye Dön</a>
+            <a asp-area="Admin" asp-controller="Category" asp-action="Index"
+               class="btn btn-outline-secondary btn-sm px-3 py-2">
+                Listeye Dön
+            </a>
         </div>
     </form>
 </div>
