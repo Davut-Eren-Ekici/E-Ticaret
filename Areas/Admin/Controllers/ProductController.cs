@@ -62,15 +62,18 @@ namespace E_Ticaret.Areas.Admin.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+
         private async Task LoadCategoriesAsync(int? selectedCategoryId = null)
         {
             var categories = await _context.Categories
                 .Where(c => c.IsActive)
                 .OrderBy(c => c.Name)
                 .ToListAsync();
+                
 
             ViewBag.Categories = new SelectList(categories, "Id", "Name", selectedCategoryId);
         }
+
 
         private async Task<string> SaveImageAsync(IFormFile file)
         {
