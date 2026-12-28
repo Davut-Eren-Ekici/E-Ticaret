@@ -47,17 +47,13 @@ namespace E_Ticaret.Areas.Admin.Controllers
 
             if (!ModelState.IsValid)
             {
-
                 await LoadCategoriesAsync(model.CategoryId);
                 return View(model);
-
             }
 
             if (imageFile != null && imageFile.Length > 0)
             {
-
                 model.ImageUrl = await SaveImageAsync(imageFile);
-
             }
 
             _context.Products.Add(model);
@@ -66,7 +62,6 @@ namespace E_Ticaret.Areas.Admin.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-
         private async Task LoadCategoriesAsync(int? selectedCategoryId = null)
         {
             var categories = await _context.Categories
@@ -74,10 +69,8 @@ namespace E_Ticaret.Areas.Admin.Controllers
                 .OrderBy(c => c.Name)
                 .ToListAsync();
 
-
             ViewBag.Categories = new SelectList(categories, "Id", "Name", selectedCategoryId);
         }
-
 
         private async Task<string> SaveImageAsync(IFormFile file)
         {
