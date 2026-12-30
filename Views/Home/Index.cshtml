@@ -3,102 +3,95 @@
 }
 
 <style>
-    :root {
-        --forest-green: #1E463A;
-        --forest-green-dark: #15332A;
-        --forest-green-soft: rgba(30, 70, 58, 0.09);
-        --beige-bg: #F5EFE6;
-        --beige-card: #FAF6F0;
-        --beige-border: #E2D7C5;
-        --electric-blue: #007BFF;
-        --electric-blue-hover: #0062CC;
-        --electric-blue-soft: rgba(0, 123, 255, 0.11);
-        --ink-dark: #1A2421;
-        --ink-muted: #5C6B65;
-    }
-
-    body {
-        background-color: var(--beige-bg);
-        color: var(--ink-dark);
-    }
-
     .maker-hero {
-        background-color: var(--beige-card);
-        border: 1px solid var(--beige-border);
+        background-color: var(--forest);
+        border: 2px solid var(--electric);
         border-radius: 16px;
-        box-shadow: 0 10px 28px rgba(30, 70, 58, 0.06);
+        color: var(--beige-soft);
     }
 
     .maker-hero-badge {
         display: inline-block;
-        background-color: var(--electric-blue-soft);
-        color: var(--electric-blue);
-        border: 1px solid rgba(0, 123, 255, 0.28);
+        background-color: var(--electric);
+        color: var(--beige-soft);
         font-size: 0.78rem;
-        font-weight: 600;
-        padding: 0.35rem 0.75rem;
+        font-weight: 700;
+        padding: 0.35rem 0.8rem;
         border-radius: 999px;
     }
 
+    .maker-hero-title {
+        color: var(--beige-soft);
+    }
+
+    .maker-hero-text {
+        color: var(--beige);
+    }
+
     .maker-hero-img {
-        border: 1px solid var(--beige-border);
-        background-color: #FFFFFF;
+        background-color: var(--beige-soft);
+        border: 3px solid var(--beige);
         max-height: 360px;
         object-fit: cover;
     }
 
-    .btn-maker-forest {
-        background-color: var(--forest-green);
-        color: #FFFFFF;
-        border: 1px solid var(--forest-green);
-        font-weight: 500;
+    .btn-maker-beige {
+        background-color: var(--beige);
+        color: var(--forest-deep);
+        border: 2px solid var(--beige);
+        font-weight: 700;
     }
 
-    .btn-maker-forest:hover {
-        background-color: var(--forest-green-dark);
-        border-color: var(--forest-green-dark);
-        color: #FFFFFF;
+    .btn-maker-beige:hover {
+        background-color: var(--beige-soft);
+        color: var(--forest-deep);
+        border-color: var(--electric);
     }
 
-    .btn-maker-electric-outline {
-        background-color: #FFFFFF;
-        color: var(--electric-blue);
-        border: 1.5px solid var(--electric-blue);
-        font-weight: 500;
+    .btn-maker-electric {
+        background-color: var(--electric);
+        color: var(--beige-soft);
+        border: 2px solid var(--electric);
+        font-weight: 700;
     }
 
-    .btn-maker-electric-outline:hover {
-        background-color: var(--electric-blue);
-        color: #FFFFFF;
+    .btn-maker-electric:hover {
+        background-color: var(--electric-dark);
+        border-color: var(--electric-dark);
+        color: var(--beige-soft);
     }
 
     .maker-section-tag {
-        color: var(--forest-green);
-        font-weight: 600;
+        color: var(--electric);
+        font-weight: 800;
         font-size: 0.85rem;
-        letter-spacing: 0.04em;
+        letter-spacing: 0.05em;
         text-transform: uppercase;
     }
 
+    .maker-section-title {
+        color: var(--forest-deep);
+    }
+
     .vc-product-card {
-        background-color: var(--beige-card);
-        border: 1px solid var(--beige-border);
+        background-color: var(--forest);
+        border: 2px solid var(--forest-deep);
         border-radius: 14px;
-        transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        color: var(--beige-soft);
+        transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
     .vc-product-card:hover {
         transform: translateY(-4px);
-        box-shadow: 0 12px 24px rgba(30, 70, 58, 0.09);
-        border-color: var(--electric-blue);
+        border-color: var(--electric);
     }
 
     .vc-thumb {
         display: flex;
         align-items: center;
         justify-content: center;
-        background-color: #FFFFFF;
-        border: 1px solid var(--beige-border);
+        background-color: var(--beige-soft);
+        border: 2px solid var(--beige-dark);
         border-radius: 10px;
         padding: 0.75rem;
         height: 175px;
@@ -113,45 +106,45 @@
 
     .maker-category-pill {
         display: inline-block;
-        font-size: 0.74rem;
-        font-weight: 600;
-        color: var(--forest-green);
-        background-color: var(--forest-green-soft);
-        padding: 0.2rem 0.55rem;
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--beige-soft);
+        background-color: var(--electric);
+        padding: 0.22rem 0.55rem;
         border-radius: 6px;
     }
 
     .maker-product-title {
-        color: var(--ink-dark);
-        font-weight: 600;
+        color: var(--beige-soft);
+        font-weight: 700;
         line-height: 1.35;
     }
 
     .maker-product-title:hover {
-        color: var(--electric-blue);
+        color: var(--electric);
     }
 
     .vc-spec {
         font-size: 0.78rem;
-        color: var(--ink-muted);
+        color: var(--beige-dark);
     }
 
     .maker-price {
-        color: var(--forest-green);
-        font-weight: 700;
+        color: var(--beige);
+        font-weight: 800;
         font-size: 0.98rem;
     }
 
     .btn-maker-cart {
-        background-color: var(--electric-blue);
-        color: #FFFFFF;
+        background-color: var(--electric);
+        color: var(--beige-soft);
         border: none;
-        font-weight: 500;
+        font-weight: 700;
     }
 
     .btn-maker-cart:hover {
-        background-color: var(--electric-blue-hover);
-        color: #FFFFFF;
+        background-color: var(--electric-dark);
+        color: var(--beige-soft);
     }
 </style>
 
@@ -162,19 +155,19 @@
             <div class="col-lg-6 text-center">
                 <img src="~/images/hero-3d-printer.jpg" alt="Atölye 3D Yazıcı"
                      class="img-fluid rounded-3 maker-hero-img"
-                     onerror="this.src='https://placehold.co/640x460/FAF6F0/1E463A?text=3D+Yazici+Gorseli';" />
+                     onerror="this.src='https://placehold.co/640x460/EFE6D5/1B4332?text=3D+Yazici+Gorseli';" />
             </div>
             <div class="col-lg-6">
                 <span class="maker-hero-badge mb-3">Maker &amp; Atölye Serisi</span>
-                <h1 class="display-6 fw-bold mb-3" style="color: var(--forest-green);">
+                <h1 class="display-6 fw-bold mb-3 maker-hero-title">
                     Atölye Ekipmanları ve Prototipleme Donanımları
                 </h1>
-                <p class="fs-6 mb-4" style="color: var(--ink-muted);">
+                <p class="fs-6 mb-4 maker-hero-text">
                     Projeleriniz için profesyonel çözümler. Üye olmadan gezinin, sepete ekleme için giriş yapın.
                 </p>
                 <div class="d-flex flex-wrap gap-2">
-                    <a href="#urunler" class="btn btn-maker-forest px-4 py-2 rounded-3">Ürünleri İncele</a>
-                    <a href="#hakkimizda" class="btn btn-maker-electric-outline px-4 py-2 rounded-3">Hakkımızda</a>
+                    <a href="#urunler" class="btn btn-maker-beige px-4 py-2 rounded-3">Ürünleri İncele</a>
+                    <a href="#hakkimizda" class="btn btn-maker-electric px-4 py-2 rounded-3">Hakkımızda</a>
                 </div>
             </div>
         </div>
@@ -186,7 +179,7 @@
     <div class="d-flex justify-content-between align-items-end mb-3">
         <div>
             <div class="maker-section-tag">Öne Çıkanlar</div>
-            <h2 class="h4 fw-bold mb-0" style="color: var(--ink-dark);">Popüler Atölye Ürünleri</h2>
+            <h2 class="h4 fw-bold mb-0 maker-section-title">Popüler Atölye Ürünleri</h2>
         </div>
     </div>
 
@@ -196,7 +189,7 @@
             <div class="vc-product-card h-100 d-flex flex-column p-3">
                 <a asp-controller="Product" asp-action="Detail" asp-route-id="1" class="vc-thumb mb-3">
                     <img src="~/images/product-printer.jpg" alt="VoltCraft Prusa i3 3D Yazıcı"
-                         onerror="this.src='https://placehold.co/400x360/FAF6F0/1E463A?text=3D+Yazici';" />
+                         onerror="this.src='https://placehold.co/400x360/EFE6D5/1B4332?text=3D+Yazici';" />
                 </a>
                 <div class="mb-2"><span class="maker-category-pill">VoltCraft</span></div>
                 <a asp-controller="Product" asp-action="Detail" asp-route-id="1"
@@ -218,7 +211,7 @@
             <div class="vc-product-card h-100 d-flex flex-column p-3">
                 <a asp-controller="Product" asp-action="Detail" asp-route-id="2" class="vc-thumb mb-3">
                     <img src="~/images/product-esp32.jpg" alt="ESP32-S3 Dev Board"
-                         onerror="this.src='https://placehold.co/400x360/FAF6F0/1E463A?text=ESP32-S3';" />
+                         onerror="this.src='https://placehold.co/400x360/EFE6D5/1B4332?text=ESP32-S3';" />
                 </a>
                 <div class="mb-2"><span class="maker-category-pill">Geliştirme Kartları</span></div>
                 <a asp-controller="Product" asp-action="Detail" asp-route-id="2"
@@ -240,7 +233,7 @@
             <div class="vc-product-card h-100 d-flex flex-column p-3">
                 <a asp-controller="Product" asp-action="Detail" asp-route-id="3" class="vc-thumb mb-3">
                     <img src="~/images/product-screwdriver.jpg" alt="64 Parça Hassas Tornavida Seti"
-                         onerror="this.src='https://placehold.co/400x360/FAF6F0/1E463A?text=Tornavida+Seti';" />
+                         onerror="this.src='https://placehold.co/400x360/EFE6D5/1B4332?text=Tornavida+Seti';" />
                 </a>
                 <div class="mb-2"><span class="maker-category-pill">Hassas El Aletleri</span></div>
                 <a asp-controller="Product" asp-action="Detail" asp-route-id="3"
@@ -262,7 +255,7 @@
             <div class="vc-product-card h-100 d-flex flex-column p-3">
                 <a asp-controller="Product" asp-action="Detail" asp-route-id="4" class="vc-thumb mb-3">
                     <img src="~/images/product-screwdriver-2.jpg" alt="24 Parça Hassas Bakım Seti"
-                         onerror="this.src='https://placehold.co/400x360/FAF6F0/1E463A?text=Bakim+Seti';" />
+                         onerror="this.src='https://placehold.co/400x360/EFE6D5/1B4332?text=Bakim+Seti';" />
                 </a>
                 <div class="mb-2"><span class="maker-category-pill">Hassas El Aletleri</span></div>
                 <a asp-controller="Product" asp-action="Detail" asp-route-id="4"

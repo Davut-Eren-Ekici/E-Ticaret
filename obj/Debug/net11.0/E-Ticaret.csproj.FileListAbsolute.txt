@@ -489,7 +489,6 @@ C:\Users\ekici\OneDrive\Desktop\HTML Projeler\E-Ticaret\bin\Debug\net11.0\runtim
 C:\Users\ekici\OneDrive\Desktop\HTML Projeler\E-Ticaret\bin\Debug\net11.0\runtimes\win-x64\native\Microsoft.Data.SqlClient.SNI.dll
 C:\Users\ekici\OneDrive\Desktop\HTML Projeler\E-Ticaret\bin\Debug\net11.0\runtimes\win-x86\native\Microsoft.Data.SqlClient.SNI.dll
 C:\Users\ekici\OneDrive\Desktop\HTML Projeler\E-Ticaret\obj\Debug\net11.0\compressed\97j6y2yg6t-{0}-uahspaicb9-uahspaicb9.gz
-C:\Users\ekici\OneDrive\Desktop\HTML Projeler\E-Ticaret\obj\Debug\net11.0\compressed\s45pdj82zy-{0}-4x1vjtm67b-4x1vjtm67b.gz
 C:\Users\ekici\OneDrive\Desktop\HTML Projeler\E-Ticaret\bin\Debug\net11.0\Humanizer.dll
 C:\Users\ekici\OneDrive\Desktop\HTML Projeler\E-Ticaret\bin\Debug\net11.0\Microsoft.Build.Framework.dll
 C:\Users\ekici\OneDrive\Desktop\HTML Projeler\E-Ticaret\bin\Debug\net11.0\Microsoft.CodeAnalysis.CSharp.Workspaces.dll
@@ -546,3 +545,4 @@ C:\Users\ekici\OneDrive\Desktop\HTML Projeler\E-Ticaret\bin\Debug\net11.0\ru\Mic
 C:\Users\ekici\OneDrive\Desktop\HTML Projeler\E-Ticaret\bin\Debug\net11.0\tr\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
 C:\Users\ekici\OneDrive\Desktop\HTML Projeler\E-Ticaret\bin\Debug\net11.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
 C:\Users\ekici\OneDrive\Desktop\HTML Projeler\E-Ticaret\bin\Debug\net11.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+C:\Users\ekici\OneDrive\Desktop\HTML Projeler\E-Ticaret\obj\Debug\net11.0\compressed\s45pdj82zy-{0}-lq1wn8quup-lq1wn8quup.gz

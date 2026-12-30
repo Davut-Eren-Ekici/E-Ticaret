@@ -1,25 +1,108 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
-@{
-    await Html.RenderPartialAsync("_Head");
-}
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Atölye Store</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <style>
+        :root {
+            --forest: #1B4332;
+            --forest-deep: #132F23;
+            --beige: #E8DEC8;
+            --beige-soft: #EFE6D5;
+            --beige-dark: #D5C6A8;
+            --electric: #0077FF;
+            --electric-dark: #005FCC;
+        }
 
+        html, body {
+            background-color: var(--beige);
+            color: var(--forest-deep);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        main {
+            flex: 1 0 auto;
+        }
+
+        .maker-navbar {
+            background-color: var(--forest);
+            border-bottom: 2px solid var(--electric);
+        }
+
+        .maker-navbar .navbar-brand,
+        .maker-navbar .nav-link {
+            color: var(--beige-soft);
+            font-weight: 600;
+        }
+
+        .maker-navbar .nav-link:hover,
+        .maker-navbar .navbar-brand:hover {
+            color: var(--electric);
+        }
+
+        .maker-footer {
+            background-color: var(--forest-deep);
+            border-top: 2px solid var(--electric);
+            color: var(--beige);
+        }
+
+        .maker-footer a {
+            color: var(--beige-soft);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .maker-footer a:hover {
+            color: var(--electric);
+        }
+    </style>
+</head>
 <body>
-    @{
-        await Html.RenderPartialAsync("_Header");
-    }
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
+    <header>
+        <nav class="navbar navbar-expand-sm maker-navbar py-3">
+            <div class="container">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Atölye Store</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse"
+                        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Menüyü Aç/Kapat"
+                        style="background-color: var(--beige-soft); border: 2px solid var(--electric);">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">Ana Sayfa</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#urunler">Ürünler</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="Admin" asp-controller="Category" asp-action="Index">Admin Panel</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
 
-        </main>
-    </div>
+    <main role="main" class="pb-4">
+        @RenderBody()
+    </main>
 
-    @{
-        await Html.RenderPartialAsync("_Footer");
-        await Html.RenderPartialAsync("_Scripts");
-    }
-  
-@await RenderSectionAsync("Scripts", required: false)
+    <footer class="maker-footer py-4 mt-auto">
+        <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
+            <span>Atölye Ekipmanları &amp; Prototipleme</span>
+            <a href="#urunler">Ürünlere Dön</a>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
